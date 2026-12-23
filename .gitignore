@@ -1,0 +1,16 @@
+# Build output
+*.exe
+*.o
+*.obj
+*.out
+build/
+
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.user
+
+# VS Code
+.vscode/
