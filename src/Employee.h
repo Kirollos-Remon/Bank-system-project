@@ -4,7 +4,6 @@
 #include <iterator>
 
 using namespace std;
-class FilesHelper;
 
 class Employee : public Person
 {
@@ -41,73 +40,15 @@ public:
         return salary;
     }
 
-    void addClient(Client &client)
-    {
-        int lastId = FilesHelper::getLast("LastEmpId.txt");
-        client.Set_Id(lastId + 1);
-        FilesHelper::saveClient(client);
-        FilesHelper::saveLast("LastEmpId.txt", client.Get_Id());
-        cout << "Client added with ID: " << client.Get_Id() << endl;
-    }
+    void addClient(Client &client);
 
-    Client *searchClient(int id)
-    {
-        clients = FilesHelper::getAllClients();
-        for (int i = 0; i < clients.size(); i++)
-        {
-            if (clients[i].Get_Id() == id)
-            {
-                return &clients[i];
-            }
-        }
-        return nullptr;
-    }
+    Client *searchClient(int id);
 
-    void listClient()
-    {
-        clients = FilesHelper::getAllClients();
-        cout << "--- Listing All Clients Managed by " << Get_Name() << " ---" << endl;
-        if (clients.empty())
-        {
-            cout << "No clients found." << endl;
-        }
-        for (const auto &client : clients)
-        {
-            client.display();
-        }
-    }
+    void listClient();
 
-    void editClient(int id, string name, string password, double balance)
-    {
-        clients = FilesHelper::getAllClients();
-        bool found = false;
-        for (int i = 0; i < clients.size(); i++)
-        {
-            if (clients[i].Get_Id() == id)
-            {
-                clients[i].Set_Name(name);
-                clients[i].Set_Password(password);
-                clients[i].setBalance(balance);
+    void editClient(int id, string name, string password, double balance);
 
-                FilesHelper::clearFile("Clients.txt", "LastEmpId.txt");
-                int lastId = 0;
-                for (auto &c : clients)
-                {
-                    FilesHelper::saveClient(c);
-                    lastId = c.Get_Id();
-                }
-                FilesHelper::saveLast("LastEmpId.txt", lastId);
-
-                found = true;
-                cout << "Client ID " << id << " updated successfully." << endl;
-                break;
-            }
-        }
-        if (!found)
-            cout << "Client with ID " << id << " not found." << endl;
-    }
-
-    void display()
+    void display() const
     {
         Person::display();
         cout << "Salary: " << salary << endl;

@@ -12,12 +12,12 @@ public:
 
     void addEmployee(Employee e) 
     {
-        FilesHelper::saveEmployee("Employees.txt", "LastIds.txt", e);
+        FilesHelper::saveEmployee(EMPLOYEES_FILE, LAST_EMP_ID, e);
     }
 
     void addAdmin(Admin a) 
     {
-        FilesHelper::saveEmployee("Admins.txt", "LastIds.txt", a);
+        FilesHelper::saveEmployee(ADMINS_FILE, LAST_ADMIN_ID, a);
     }
 
     void displayClients() 

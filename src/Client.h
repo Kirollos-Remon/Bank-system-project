@@ -6,8 +6,6 @@
 
 using namespace std;
 
-class FilesHelper;
-
 class Client : public Person
 {
 private:
@@ -64,7 +62,7 @@ public:
 
     void withdraw(double amount)
     {
-        if (amount > 0 && amount <= this->balance)
+        if (amount > 0 && Validation::balance(this->balance - amount))
         {
             this->balance -= amount;
             updateInFile();
@@ -73,13 +71,13 @@ public:
         }
         else
         {
-            cout << "[!] Invalid or insufficient funds." << endl;
+            cout << "[!] Invalid amount. Balance cannot go below 1500." << endl;
         }
     }
 
     void transferTo(double amount, Client &anotheracc)
     {
-        if (amount > 0 && amount <= this->balance)
+        if (anotheracc.Get_Id() != this->Get_Id() && amount > 0 && Validation::balance(this->balance - amount))
         {
             this->balance -= amount;
             anotheracc.balance += amount;
@@ -111,28 +109,3 @@ public:
              << endl;
     }
 };
-
-#include "FilesHelper.h"
-
-inline void Client::updateInFile()
-{
-    vector<Client> allClients = FilesHelper::getAllClients();
-    for (int i = 0; i < allClients.size(); i++)
-    {
-        if (allClients[i].Get_Id() == this->Get_Id())
-        {
-            allClients[i].balance = this->balance;
-            allClients[i].Set_Name(this->Get_Name());
-            allClients[i].Set_Password(this->Get_Password());
-            break;
-        }
-    }
-    FilesHelper::clearFile("Clients.txt", "LastClientId.txt");
-    int lastId = 0;
-    for (auto &c : allClients)
-    {
-        FilesHelper::saveClient(c);
-        lastId = c.Get_Id();
-    }
-    FilesHelper::saveLast("LastClientId.txt", lastId);
-}

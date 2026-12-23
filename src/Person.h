@@ -53,7 +53,9 @@ public:
     void Set_Person(string name, int id,string password)
     {
         Set_Name(name);
-        Set_Id(id);
+        this->id = 0; // 0 = not assigned yet
+        if (id != 0)
+            Set_Id(id);
         Set_Password(password);
     }
 

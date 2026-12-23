@@ -1,6 +1,14 @@
 #pragma once
 #include <fstream>
+#include <iomanip>
 #include "Parser.h"
+
+const string CLIENTS_FILE = "data/Clients.txt";
+const string EMPLOYEES_FILE = "data/Employees.txt";
+const string ADMINS_FILE = "data/Admins.txt";
+const string LAST_CLIENT_ID = "data/LastClientId.txt";
+const string LAST_EMP_ID = "data/LastEmpId.txt";
+const string LAST_ADMIN_ID = "data/LastAdminId.txt";
 
 class FilesHelper
 {
@@ -29,20 +37,20 @@ public:
 
     static void saveClient(Client c)
     {
-        ofstream file("Clients.txt", ios::app);
+        ofstream file(CLIENTS_FILE, ios::app);
         if (file.is_open())
         {
-            file << c.Get_Id() << "|" << c.Get_Name() << "|" << c.Get_Password() << "|" << c.getBalance() << endl;
+            file << setprecision(15) << c.Get_Id() << "|" << c.Get_Name() << "|" << c.Get_Password() << "|" << c.getBalance() << endl;
             file.close();
         }
     }
 
     static void saveAllClients(vector<Client> clients)
     {
-        ofstream file("Clients.txt", ios::trunc);
+        ofstream file(CLIENTS_FILE, ios::trunc);
         for (int i = 0; i < clients.size(); i++)
         {
-            file << clients[i].Get_Id() << "|" << clients[i].Get_Name() << "|" << clients[i].Get_Password() << "|" << clients[i].getBalance() << endl;
+            file << setprecision(15) << clients[i].Get_Id() << "|" << clients[i].Get_Name() << "|" << clients[i].Get_Password() << "|" << clients[i].getBalance() << endl;
         }
         file.close();
     }
@@ -52,7 +60,7 @@ public:
         ofstream file(fileName, ios::app);
         if (file.is_open())
         {
-            file << e.Get_Id() << "|" << e.Get_Name() << "|" << e.Get_Password() << "|" << e.getSalary() << endl;
+            file << setprecision(15) << e.Get_Id() << "|" << e.Get_Name() << "|" << e.Get_Password() << "|" << e.getSalary() << endl;
             file.close();
             saveLast(lastIdFile, e.Get_Id());
         }
@@ -71,7 +79,7 @@ public:
     static vector<Client> getAllClients()
     {
         vector<Client> clients;
-        ifstream file("Clients.txt");
+        ifstream file(CLIENTS_FILE);
         string line;
         while (getline(file, line))
         {
@@ -85,7 +93,7 @@ public:
     static vector<Employee> getAllEmployees()
     {
         vector<Employee> emps;
-        ifstream file("Employees.txt");
+        ifstream file(EMPLOYEES_FILE);
         string line;
         while (getline(file, line))
         {
@@ -99,7 +107,7 @@ public:
     static vector<Admin> getAllAdmins()
     {
         vector<Admin> admins;
-        ifstream file("Admins.txt");
+        ifstream file(ADMINS_FILE);
         string line;
         while (getline(file, line))
         {

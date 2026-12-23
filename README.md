@@ -32,6 +32,21 @@ classDiagram
     DataSourceInterface <|-- FileManager
 ```
 
+## 🚀 How to Run
+
+Requires Windows and a C++ compiler such as g++ (MinGW). Run these from the project root folder, so the program can find `data/`:
+
+```bash
+g++ -std=c++17 src/*.cpp -o bank
+.\bank.exe
+```
+
+| Role | ID | Password |
+|------|----|----------|
+| Client | 1 | 11223300 |
+| Employee | 101 | 11221100 |
+| Admin | 222 | 12345600 |
+
 ## 📁 Project Structure
 
 ```
@@ -39,9 +54,9 @@ classDiagram
 ├── src/
 │   ├── BankSystem.cpp          # Entry point
 │   ├── Person.h                # Base class
-│   ├── Client.h
-│   ├── Employee.h
-│   ├── Admin.h
+│   ├── Client.h / .cpp
+│   ├── Employee.h / .cpp
+│   ├── Admin.h / .cpp
 │   ├── Manager.h               # Menus, login and screens
 │   ├── Validation.h            # Input rules
 │   ├── Parser.h                # Turns file lines into objects

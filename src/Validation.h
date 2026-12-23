@@ -2,12 +2,29 @@
 
 #pragma once
 #include <iostream>
+#include <string>
+#include <limits>
+#include <cstdlib>
 using namespace std;
 
 class Validation
 {
 public:
     // methods
+    // keeps asking until the user types a number
+    template <typename T>
+    static void readNumber(T &value)
+    {
+        while (!(cin >> value))
+        {
+            if (cin.eof())
+                exit(0);
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a number: ";
+        }
+    }
+
     static bool Name(const string &name)
     {
 

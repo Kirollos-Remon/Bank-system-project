@@ -1,6 +1,7 @@
 #pragma once
 #include<iostream>
 #include "Client.h"
+#include "FilesHelper.h"
 using namespace std;
 
 class clientMamager
@@ -37,6 +38,12 @@ class clientMamager
             cout << "Enter new password: ";
             cin >> newPass;
 
+            if (!Validation::password(newPass))
+            {
+                cout << "\n[!] Password must be 8 to 20 characters." << endl;
+                return;
+            }
+
             Client *clientPtr = dynamic_cast<Client *>(person);
             if (clientPtr != nullptr)
             {
@@ -68,10 +75,10 @@ class clientMamager
                         break;
                     }
                 }
-                FilesHelper::clearFile("Admins.txt", "LastAdminId.txt");
+                FilesHelper::clearFile(ADMINS_FILE, LAST_ADMIN_ID);
                 for (auto &a : admins)
                 {
-                    FilesHelper::saveEmployee("Admins.txt", "LastAdminId.txt", a);
+                    FilesHelper::saveEmployee(ADMINS_FILE, LAST_ADMIN_ID, a);
                 }
                 cout << "\n[+] Password updated in Admins database." << endl;
             }
@@ -89,10 +96,10 @@ class clientMamager
                         break;
                     }
                 }
-                FilesHelper::clearFile("Employees.txt", "LastEmpId.txt");
+                FilesHelper::clearFile(EMPLOYEES_FILE, LAST_EMP_ID);
                 for (auto &e : emps)
                 {
-                    FilesHelper::saveEmployee("Employees.txt", "LastEmpId.txt", e);
+                    FilesHelper::saveEmployee(EMPLOYEES_FILE, LAST_EMP_ID, e);
                 }
                 cout << "\n[+] Password updated in Employees database." << endl;
             }
@@ -117,7 +124,7 @@ class clientMamager
         {
             printClientMenu();
             int choice;
-            cin >> choice;
+            Validation::readNumber(choice);
 
             switch (choice)
             {
@@ -132,14 +139,14 @@ class clientMamager
             case 3:
                 double withdrawAmount;
                 cout << "Enter amount to withdraw: ";
-                cin >> withdrawAmount;
+                Validation::readNumber(withdrawAmount);
                 client->withdraw(withdrawAmount);
                 system("pause");
                 break;
             case 4:
                 double depositAmount;
                 cout << "Enter amount to deposit: ";
-                cin >> depositAmount;
+                Validation::readNumber(depositAmount);
                 client->deposit(depositAmount);
                 system("pause");
                 break;
@@ -149,9 +156,9 @@ class clientMamager
                 double amount;
 
                 cout << "Enter Recipient ID: ";
-                cin >> recipientId;
+                Validation::readNumber(recipientId);
                 cout << "Enter Amount to Transfer: ";
-                cin >> amount;
+                Validation::readNumber(amount);
 
                 vector<Client> allClients = FilesHelper::getAllClients();
                 Client *recipient = nullptr;
@@ -221,11 +228,18 @@ class EmployeeManager {
             cout << "============================================" << endl;
 
             cout << "Enter Client Name: ";
-            cin >> name;
+            getline(cin >> ws, name);
             cout << "Enter Password: ";
             cin >> password;
             cout << "Enter Initial Balance: ";
-            cin >> balance;
+            Validation::readNumber(balance);
+
+            if (!Validation::Name(name) || !Validation::password(password))
+            {
+                cout << "\n[!] Invalid name or password. Client not added." << endl;
+                system("pause");
+                return;
+            }
 
             Client c(0, name, password, balance);
 
@@ -269,7 +283,7 @@ class EmployeeManager {
             cout << "============================================" << endl;
 
             cout << ">> Enter Client ID to search: ";
-            cin >> id;
+            Validation::readNumber(id);
 
             Client *c = employee->searchClient(id);
 
@@ -296,7 +310,7 @@ class EmployeeManager {
             cout << "============================================" << endl;
 
             cout << ">> Enter Client ID to Edit: ";
-            cin >> id;
+            Validation::readNumber(id);
 
             Client *c = employee->searchClient(id);
 
@@ -307,11 +321,11 @@ class EmployeeManager {
 
                 cout << "\n[+] Client Found! Enter New Data:" << endl;
                 cout << "New Name: ";
-                cin >> name;
+                getline(cin >> ws, name);
                 cout << "New Password: ";
                 cin >> password;
                 cout << "New Balance: ";
-                cin >> balance;
+                Validation::readNumber(balance);
 
                 employee->editClient(id, name, password, balance);
 
@@ -345,7 +359,7 @@ class EmployeeManager {
         {
             printEmployeeMenu();
             int choice;
-            cin >> choice;
+            Validation::readNumber(choice);
 
             switch (choice)
             {
@@ -427,11 +441,17 @@ public:
         cout << "============================================" << endl;
 
         cout << "Enter Employee Name: ";
-        cin >> name;
+        getline(cin >> ws, name);
         cout << "Enter Password: ";
         cin >> password;
         cout << "Enter Salary: ";
-        cin >> salary;
+        Validation::readNumber(salary);
+
+        if (!Validation::Name(name) || !Validation::password(password) || !Validation::salary(salary))
+        {
+            cout << "\n[!] Invalid name, password or salary. Employee not added." << endl;
+            return;
+        }
 
         Employee e(name,0, password, salary);
         admin->addEmployee(e);
@@ -447,7 +467,7 @@ public:
         cout << "============================================" << endl;
 
         cout << ">> Enter Employee ID to search: ";
-        cin >> id;
+        Validation::readNumber(id);
 
         Employee *e = admin->searchEmployee(id);
 
@@ -455,7 +475,6 @@ public:
         {
             cout << "\n[+] Employee Found Successfully:" << endl;
             e->display();
-            delete e; 
         }
         else
         {
@@ -468,7 +487,7 @@ public:
         system("cls");
         int id;
         cout << "Enter Employee ID to Edit: ";
-        cin >> id;
+        Validation::readNumber(id);
 
         Employee *e = admin->searchEmployee(id);
         if (e != nullptr)
@@ -476,15 +495,14 @@ public:
             string name, pass;
             double sal;
             cout << "New Name: ";
-            cin >> name;
+            getline(cin >> ws, name);
             cout << "New Password: ";
             cin >> pass;
             cout << "New Salary: ";
-            cin >> sal;
+            Validation::readNumber(sal);
 
             admin->editEmployee(id, name, pass, sal);
             cout << "\n[+] Employee Updated!" << endl;
-            delete e;
         }
         else
         {
@@ -496,7 +514,7 @@ public:
     {
         printAdminMenu();
         int choice;
-        cin >> choice;
+        Validation::readNumber(choice);
 
         switch (choice)
         {
@@ -576,7 +594,7 @@ class Screen{
         static int loginAs()
         {
             int choice;
-            cin >> choice;
+            Validation::readNumber(choice);
             return choice;
         }
 
@@ -618,7 +636,7 @@ class Screen{
                 cout << "\n\t--- " << type << " Login ---" << endl;
 
                 cout << "\n\tID: ";
-                cin >> id;
+                Validation::readNumber(id);
                 cout << "\tPassword: ";
                 cin >> pass;
 
